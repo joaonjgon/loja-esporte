@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trilha - Loja Esportes</title>
+  <meta name="description" content="Produtos de trilha na Loja Esportes.">
+  <link href="CSS/bootstrap.min.css" rel="stylesheet">
+  <link href="icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="CSS/estilo.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header>
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand marca" href="index.html">LOJA<span>ESPORTES</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="corrida.html">Corrida</a></li>
+            <li class="nav-item"><a class="nav-link" href="futebol.html">Futebol</a></li>
+            <li class="nav-item"><a class="nav-link active" href="trilha.html">Trilha</a></li>
+            <li class="nav-item"><a class="nav-link" href="ciclismo.html">Ciclismo</a></li>
+            <li class="nav-item"><a class="nav-link" href="natacao.html">Natação</a></li>
+            <li class="nav-item"><a class="nav-link" href="fitness.html">Fitness</a></li>
+            <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+            <li class="nav-item"><a class="nav-link" href="galeria.html">Galeria</a></li>
+            <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+          </ul>
+          <a href="carrinho.html" class="btn btn-primary btn-sm" data-bs-toggle="tooltip"
+            data-bs-title="Ver os produtos no carrinho">
+            <i class="bi bi-bag"></i> Sacola <span id="badgeQtd" class="badge bg-light text-dark">0</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-4">
+
+    <!-- ================= BREADCRUMB ================= -->
+    <nav aria-label="Você está aqui">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+        <li class="breadcrumb-item"><a href="produtos.html">Produtos</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Trilha</li>
+      </ol>
+    </nav>
+
+    <!-- ================= BANNER COM CAMADAS ================= -->
+    <section class="banner mb-4"
+      style="background-image: url('https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80');">
+      <div class="camada-escura"></div>
+      <div class="camada-texto">
+        <h1 class="fw-bold">Trilha</h1>
+        <p class="mb-0">Equipamentos resistentes para caminhadas e acampamentos na natureza.</p>
+      </div>
+    </section>
+
+    <div class="row g-4">
+      <!-- ================= PRODUTO DESTAQUE (CARD + BADGE) ================= -->
+      <section class="col-lg-8">
+        <h2 class="h4 fw-bold mb-3">Destaques de Trilha</h2>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <article class="card h-100 position-relative shadow-sm">
+              <span class="badge bg-danger selo">Mais vendido</span>
+              <img src="img/prod-mochila.jpg" class="card-img-top imagem-card" alt="Mochila 30L" loading="lazy">
+              <div class="card-body">
+                <h3 class="h6 card-title">Mochila 30L</h3>
+                <p class="text-primary fw-bold mb-2">R$ 279,90</p>
+                <button class="btn btn-primary" onclick="adicionarCarrinho(1)">
+                  Comprar
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="card h-100 position-relative shadow-sm">
+              <span class="badge bg-success selo">Frete grátis</span>
+              <img src="img/cat-trilha.jpg" class="card-img-top imagem-card" alt="Kit de Trilha" loading="lazy">
+              <div class="card-body">
+                <h3 class="h6 card-title">Kit Trilha completo</h3>
+                <p class="text-primary fw-bold mb-2">R$ 499,90</p>
+                <button class="btn btn-primary" onclick="adicionarCarrinho(8)">
+                  Comprar
+                </button>
+              </div>
+            </article>
+          </div><div class="col-md-6">
+            <article class="card h-100 position-relative shadow-sm">
+              <span class="badge bg-success selo">Frete grátis</span>
+              <img src="img/prod-barraca.jpg" class="card-img-top imagem-card" alt="Barraca de Trilha" loading="lazy">
+              <div class="card-body">
+                <h3 class="h6 card-title">Barraca de Trilha</h3>
+                <p class="text-primary fw-bold mb-2">R$ 299,90</p>
+                <button class="btn btn-primary" onclick="adicionarCarrinho(23)">
+                  Comprar
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="card h-100 position-relative shadow-sm">
+              <span class="badge bg-success selo">Frete grátis</span>
+              <img src="img/cat-bussola.jpg" class="card-img-top imagem-card" alt="Bússola de Trilha" loading="lazy">
+              <div class="card-body">
+                <h3 class="h6 card-title">Bússola de Trilha</h3>
+                <p class="text-primary fw-bold mb-2">R$ 49,90</p>
+                <button class="btn btn-primary" onclick="adicionarCarrinho(22)">
+                  Comprar
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ================= PROGRESS BAR ================= -->
+        <h2 class="h5 fw-bold mt-4">Estoque desta categoria</h2>
+        <div class="progress" role="progressbar" aria-label="Estoque de Trilha" aria-valuenow="60" aria-valuemin="0"
+          aria-valuemax="100">
+          <div class="progress-bar bg-primary" style="width: 60%">60%</div>
+        </div>
+      </section>
+
+      <!-- ================= LISTA + ALERT ================= -->
+      <aside class="col-lg-4">
+        <div class="alert alert-info" role="alert">
+          <i class="bi bi-info-circle"></i> Troca grátis em até 30 dias.
+        </div>
+        <h2 class="h5 fw-bold">O que você encontra</h2>
+        <ul class="list-group mb-3">
+          <li class="list-group-item">Mochilas de 20L a 60L</li>
+          <li class="list-group-item">Botas impermeáveis</li>
+          <li class="list-group-item">Barracas e lanternas</li>
+        </ul>
+        <div class="text-center">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Carregando mais produtos...</span>
+          </div>
+          <p class="small text-muted mt-2">Carregando mais produtos...</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ================= TOAST ================= -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="meuToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <strong class="me-auto">Loja Esportes</strong>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Fechar"></button>
+        </div>
+        <div class="toast-body">Produto adicionado com sucesso!</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="rodape py-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h2 class="h5 marca">LOJA<span>ESPORTES</span></h2>
+          <p class="small mb-0">Equipamentos e roupas para todo esporte. Por João Pedro e Miguel Freitas.</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6">Páginas</h3>
+          <ul class="list-unstyled small mb-0">
+            <li><a href="corrida.html">Corrida</a></li>
+            <li><a href="ciclismo.html">Ciclismo</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="sobre.html">Sobre a loja</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6">Redes sociais</h3>
+          <a href="#" class="me-2" data-bs-toggle="tooltip" title="Instagram"><i class="bi bi-instagram fs-4"></i></a>
+          <a href="#" class="me-2" data-bs-toggle="tooltip" title="Facebook"><i class="bi bi-facebook fs-4"></i></a>
+          <a href="#" data-bs-toggle="tooltip" title="YouTube"><i class="bi bi-youtube fs-4"></i></a>
+        </div>
+      </div>
+      <hr class="border-secondary">
+      <p class="small text-center mb-0">© 2026 Loja Esportes - Trabalho escolar.</p>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/carrinho.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dados enviados - Loja Esportes</title>
+  <link href="CSS/bootstrap.min.css" rel="stylesheet">
+  <link href="icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="CSS/estilo.css" rel="stylesheet">
+  <style>
+    /* mantém as quebras de linha da mensagem */
+    #mensagem {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header>
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand marca" href="index.html">LOJA<span>ESPORTES</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="corrida.html">Corrida</a></li>
+            <li class="nav-item"><a class="nav-link" href="futebol.html">Futebol</a></li>
+            <li class="nav-item"><a class="nav-link" href="trilha.html">Trilha</a></li>
+            <li class="nav-item"><a class="nav-link" href="ciclismo.html">Ciclismo</a></li>
+            <li class="nav-item"><a class="nav-link" href="natacao.html">Natação</a></li>
+            <li class="nav-item"><a class="nav-link" href="fitness.html">Fitness</a></li>
+            <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+            <li class="nav-item"><a class="nav-link" href="galeria.html">Galeria</a></li>
+            <li class="nav-item"><a class="nav-link active" href="contato.html">Contato</a></li>
+          </ul>
+          <a href="carrinho.html" class="btn btn-primary btn-sm" data-bs-toggle="tooltip"
+            data-bs-title="Ver os produtos no carrinho">
+            <i class="bi bi-bag"></i> Sacola <span class="badge bg-light text-dark">3</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-4">
+
+    <!-- ================= BREADCRUMB ================= -->
+    <nav aria-label="Você está aqui">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+        <li class="breadcrumb-item"><a href="contato.html">Contato</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Dados enviados</li>
+      </ol>
+    </nav>
+
+    <h1 class="h3 fw-bold mb-3">Dados enviados</h1>
+
+    <div class="alert alert-success" role="alert">
+      <i class="bi bi-check-circle"></i> Formulário enviado! Confira os seus dados abaixo.
+    </div>
+
+    <!-- ================= DADOS ================= -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-sm-3">Nome completo</dt>
+          <dd class="col-sm-9" id="nome"></dd>
+
+          <dt class="col-sm-3">E-mail</dt>
+          <dd class="col-sm-9" id="email"></dd>
+
+          <dt class="col-sm-3">Telefone</dt>
+          <dd class="col-sm-9" id="telefone"></dd>
+
+          <dt class="col-sm-3">Data de nascimento</dt>
+          <dd class="col-sm-9" id="nascimento"></dd>
+
+          <dt class="col-sm-3">Gênero</dt>
+          <dd class="col-sm-9" id="genero"></dd>
+
+          <dt class="col-sm-3">Assunto</dt>
+          <dd class="col-sm-9" id="assunto"></dd>
+
+          <dt class="col-sm-3">Mensagem</dt>
+          <dd class="col-sm-9" id="mensagem"></dd>
+
+          <dt class="col-sm-3">Receber e-mails</dt>
+          <dd class="col-sm-9" id="receber_email"></dd>
+        </dl>
+      </div>
+    </div>
+
+    <a href="contato.html" class="btn btn-primary">
+      <i class="bi bi-arrow-left"></i> Voltar ao formulário
+    </a>
+
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="rodape py-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h2 class="h5 marca">LOJA<span>ESPORTES</span></h2>
+          <p class="small mb-0">Equipamentos e roupas para todo esporte. Por João Pedro e Miguel Freitas.</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6">Páginas</h3>
+          <ul class="list-unstyled small mb-0">
+            <li><a href="corrida.html">Corrida</a></li>
+            <li><a href="ciclismo.html">Ciclismo</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="galeria.html">Galeria</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6">Redes sociais</h3>
+          <a href="#" class="me-2" data-bs-toggle="tooltip" title="Instagram"><i class="bi bi-instagram fs-4"></i></a>
+          <a href="#" class="me-2" data-bs-toggle="tooltip" title="Facebook"><i class="bi bi-facebook fs-4"></i></a>
+          <a href="#" data-bs-toggle="tooltip" title="YouTube"><i class="bi bi-youtube fs-4"></i></a>
+        </div>
+      </div>
+      <hr class="border-secondary">
+      <p class="small text-center mb-0">© 2026 Loja Esportes - Trabalho escolar.</p>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/scripts.js"></script>
+  <script src="js/carrinho.js"></script>
+
+  <!-- ================= MOSTRA OS DADOS ================= -->
+  <script>
+    // Pega os dados que vieram no endereço da página (method="get")
+    const dados = new URLSearchParams(window.location.search);
+
+    // Escreve o valor no elemento; se estiver vazio, mostra "Não informado"
+    function mostrar(id, valor) {
+      document.getElementById(id).textContent = valor || "Não informado";
+    }
+
+    // Troca o value do formulário pelo texto bonito
+    const nomesGeneros = { masculino: "Masculino", feminino: "Feminino", outros: "Outros" };
+    const nomesAssuntos = { duvida: "Dúvida", sugestao: "Sugestão", orcamento: "Orçamento" };
+
+    mostrar("nome", dados.get("nome"));
+    mostrar("email", dados.get("email"));
+    mostrar("telefone", dados.get("telefone"));
+
+    // A data chega como ano-mês-dia; aqui vira dia/mês/ano
+    const data = dados.get("nascimento");
+    mostrar("nascimento", data ? data.split("-").reverse().join("/") : "");
+
+    mostrar("genero", nomesGeneros[dados.get("genero")]);
+    mostrar("assunto", nomesAssuntos[dados.get("assunto")]);
+    mostrar("mensagem", dados.get("mensagem"));
+
+    // O switch só é enviado quando está ligado
+    mostrar("receber_email", dados.get("receber_email") === "sim" ? "Sim" : "Não");
+
+  </script>
+</body>
+
+</html>

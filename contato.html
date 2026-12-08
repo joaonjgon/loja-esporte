@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato - Loja Esportes</title>
+  <meta name="description" content="Fale com a Loja Esportes e veja as dúvidas mais frequentes.">
+  <link href="CSS/bootstrap.min.css" rel="stylesheet">
+  <link href="icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="CSS/estilo.css" rel="stylesheet">
+  <style>
+    form {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 400px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    form div {
+      margin-bottom: 15px;
+    }
+
+    form div label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    form fieldset legend {
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    form fieldset label {
+      font-weight: bold;
+      padding: 0px;
+    }
+
+    form input,
+    form textarea,
+    form select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    form button {
+      background-color: #007BFF;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #0056b3;
+    }
+
+    .caixa-genero {
+      border: 1px solid #999;
+      padding: 0 15px 8px;
+    }
+
+    .caixa-genero legend {
+      float: none;
+      width: auto;
+      padding: 0 3px;
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    /* o switch não deve pegar o estilo dos outros campos */
+    form .form-switch .form-check-input {
+      width: 2em;
+      padding: 0;
+    }
+
+    form .form-switch .form-check-label {
+      display: inline-block;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header>
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand marca" href="index.html">LOJA<span>ESPORTES</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="corrida.html">Corrida</a></li>
+            <li class="nav-item"><a class="nav-link" href="futebol.html">Futebol</a></li>
+            <li class="nav-item"><a class="nav-link" href="trilha.html">Trilha</a></li>
+            <li class="nav-item"><a class="nav-link" href="ciclismo.html">Ciclismo</a></li>
+            <li class="nav-item"><a class="nav-link" href="natacao.html">Natação</a></li>
+            <li class="nav-item"><a class="nav-link" href="fitness.html">Fitness</a></li>
+            <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+            <li class="nav-item"><a class="nav-link" href="galeria.html">Galeria</a></li>
+            <li class="nav-item"><a class="nav-link active" href="contato.html">Contato</a></li>
+          </ul>
+          <a href="carrinho.html" class="btn btn-primary btn-sm" data-bs-toggle="tooltip"
+            data-bs-title="Ver os produtos no carrinho">
+            <i class="bi bi-bag"></i> Sacola <span class="badge bg-light text-dark">3</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-4">
+
+    <!-- ================= BREADCRUMB ================= -->
+    <nav aria-label="Você está aqui">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Contato</li>
+      </ol>
+    </nav>
+
+    <h1 class="h3 fw-bold mb-3">Fale com a gente</h1>
+
+    <div class="alert alert-primary" role="alert">
+      <i class="bi bi-clock"></i> Atendimento de segunda a sábado, das 9h às 18h.
+    </div>
+
+    <div class="row g-4">
+
+      <!-- ================= FORMULÁRIO ================= -->
+      <section class="col-lg-7">
+        <form action="dados.html" method="get">
+          <h2>Formulário de Contato</h2>
+
+          <div>
+            <label for="nome">Nome completo:</label>
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+          </div>
+
+          <div>
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" placeholder="exemplo@email.com" required>
+          </div>
+
+          <div>
+            <label for="telefone">Telefone:</label><br>
+            <input type="text" id="telefone" name="telefone" placeholder="(99) 99999-9999" maxlength="15">
+          </div>
+          <div>
+            <label for="nascimento">Data de nascimento:</label>
+            <input type="date" id="nascimento" name="nascimento">
+          </div>
+
+
+
+          <div>
+            <fieldset class="caixa-genero">
+              <legend>Seu genero:</legend>
+              <input type="radio" id="masculino" name="genero" value="masculino" checked style="width:10%;">
+              <label for="masculino" style="width:80%;display: inline-block;">Masculino</label>
+              <input type="radio" id="feminino" name="genero" value="feminino" style="width:10%;">
+              <label for="feminino" style="width:80%;display: inline-block;">Feminino</label>
+              <input type="radio" id="outros" name="genero" value="outros" style="width:10%;">
+              <label for="outros" style="width:80%;display: inline-block;">Outros</label>
+            </fieldset>
+          </div>
+
+          <div>
+            <label for="assunto">Assunto:</label>
+            <select id="assunto" name="assunto">
+              <option value="duvida">Dúvida</option>
+              <option value="sugestao">Sugestão</option>
+              <option value="orcamento">Orçamento</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mensagem">Mensagem:</label>
+            <textarea id="mensagem" name="mensagem" rows="4" placeholder="Escreva sua mensagem aqui..."
+              required></textarea>
+          </div>
+          
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="REemail" name="receber_email" value="sim">
+            <label class="form-check-label" for="REemail">Deseja receber emails?</label>
+          </div>
+
+          <button type="submit">Enviar</button>
+        </form>
+
+      </section>
+
+      <!-- ================= CARD DE CONTATO ================= -->
+      <aside class="col-lg-5">
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h2 class="h6 card-title">Nossa loja física</h2>
+            <p class="small mb-1"><i class="bi bi-geo-alt"></i> Rua Natal, 340 - Jardim Paulistano, Sorocaba - SP, CEP
+              18040-810</p>
+            <p class="small mb-1"><i class="bi bi-telephone"></i> 15 99677-9222</p>
+            <p class="small mb-0"><i class="bi bi-envelope"></i> contato@lojaesportes.com.br</p>
+          </div>
+        </div>
+        <div class="banner"
+          style="background-image: url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80'); min-height: 220px;">
+          <div class="camada-escura"></div>
+          <div class="camada-texto py-4">
+            <h2 class="h5 fw-bold">Prefere o WhatsApp?</h2>
+            <p class="small mb-3">Respondemos em poucos minutos.</p>
+            <button class="btn btn-success btn-sm" onclick="mostrarToast()">
+              <i class="bi bi-whatsapp"></i> Chamar no WhatsApp
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ================= ACCORDION (DÚVIDAS) ================= -->
+    <section class="mt-5">
+      <h2 class="h5 fw-bold mb-3">Dúvidas frequentes</h2>
+      <div class="accordion" id="duvidas">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#duvida1"
+              aria-expanded="true" aria-controls="duvida1">
+              Qual o prazo de entrega?
+            </button>
+          </h3>
+          <div id="duvida1" class="accordion-collapse collapse show" data-bs-parent="#duvidas">
+            <div class="accordion-body">De 3 a 10 dias úteis, dependendo da cidade.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#duvida2"
+              aria-expanded="false" aria-controls="duvida2">
+              Posso trocar um produto?
+            </button>
+          </h3>
+          <div id="duvida2" class="accordion-collapse collapse" data-bs-parent="#duvidas">
+            <div class="accordion-body">Sim, a troca é grátis em até 30 dias após o recebimento.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#duvida3"
+              aria-expanded="false" aria-controls="duvida3">
+              Quais formas de pagamento vocês aceitam?
+            </button>
+          </h3>
+          <div id="duvida3" class="accordion-collapse collapse" data-bs-parent="#duvidas">
+            <div class="accordion-body">Pix, boleto e cartão de crédito em até 12 vezes.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOAST ================= -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="meuToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <strong class="me-auto">Loja Esportes</strong>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Fechar"></button>
+        </div>
+        <div class="toast-body">Mensagem enviada! Vamos responder em breve.</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="rodape py-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h2 class="h5 marca">LOJA<span>ESPORTES</span></h2>
+          <p class="small mb-0">Equipamentos e roupas para todo esporte. Por João Pedro e Miguel Freitas.</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6">Páginas</h3>
+          <ul class="list-unstyled small mb-0">
+            <li><a href="corrida.html">Corrida</a></li>
+            <li><a href="ciclismo.html">Ciclismo</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="galeria.html">Galeria</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6">Redes sociais</h3>
+          <a href="#" class="me-2" data-bs-toggle="tooltip" title="Instagram"><i class="bi bi-instagram fs-4"></i></a>
+          <a href="#" class="me-2" data-bs-toggle="tooltip" title="Facebook"><i class="bi bi-facebook fs-4"></i></a>
+          <a href="#" data-bs-toggle="tooltip" title="YouTube"><i class="bi bi-youtube fs-4"></i></a>
+        </div>
+      </div>
+      <hr class="border-secondary">
+      <p class="small text-center mb-0">© 2026 Loja Esportes - Trabalho escolar.</p>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/scripts.js"></script>
+  <script src="js/carrinho.js"></script>
+</body>
+
+<script>
+  // Função para formatar telefone no padrão brasileiro
+  function formatarTelefone(valor) {
+    // Remove tudo que não for dígito
+    valor = valor.replace(/\D/g, "");
+
+    // Aplica máscara conforme tamanho
+    if (valor.length <= 10) {
+      // Formato fixo: (XX) XXXX-XXXX
+      valor = valor.replace(/(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3");
+    } else {
+      // Formato celular: (XX) XXXXX-XXXX
+      valor = valor.replace(/(\d{2})(\d{5})(\d{0,4})/, "($1) $2-$3");
+    }
+    return valor;
+  }
+
+  // Evento de digitação para aplicar máscara
+  document.getElementById("telefone").addEventListener("input", function (e) {
+    e.target.value = formatarTelefone(e.target.value);
+  });
+
+  // Validação no envio do formulário
+  document.getElementById("formTelefone").addEventListener("submit", function (e) {
+    const telefone = document.getElementById("telefone").value.replace(/\D/g, "");
+    if (telefone.length < 10) {
+      e.preventDefault();
+      alert("Número de telefone inválido. Digite pelo menos 10 dígitos.");
+    }
+  });
+</script>
+
+</html>

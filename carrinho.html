@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sacola - Loja Esportes</title>
+  <meta name="description"
+    content="Sua sacola de compras na Loja Esportes: ajuste quantidades, aplique cupom e calcule o frete.">
+  <link href="CSS/bootstrap.min.css" rel="stylesheet">
+  <link href="icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="CSS/estilo.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f8f9fa;
+    }
+
+    .marca {
+      font-weight: 800;
+      letter-spacing: .5px;
+      color: #212529 !important;
+      text-decoration: none;
+    }
+
+    .marca span {
+      color: #0d6efd;
+    }
+
+    .item-img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: .5rem;
+      background: #e9ecef;
+    }
+
+    .qtd-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+    }
+
+    .resumo-card {
+      position: sticky;
+      top: 90px;
+    }
+
+    .preco-antigo {
+      text-decoration: line-through;
+      color: #6c757d;
+      font-size: .85rem;
+    }
+
+    .frete-opcao {
+      cursor: pointer;
+    }
+
+    .frete-opcao input:checked+label {
+      border-color: #0d6efd;
+      background: #eef4ff;
+    }
+
+    .frete-opcao label {
+      cursor: pointer;
+      border: 1px solid #dee2e6;
+      border-radius: .5rem;
+      padding: .6rem .8rem;
+      display: block;
+      width: 100%;
+      transition: .15s;
+    }
+
+    .progress {
+      height: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header>
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand marca" href="index.html">LOJA<span>ESPORTES</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="corrida.html">Corrida</a></li>
+            <li class="nav-item"><a class="nav-link" href="futebol.html">Futebol</a></li>
+            <li class="nav-item"><a class="nav-link" href="trilha.html">Trilha</a></li>
+            <li class="nav-item"><a class="nav-link" href="ciclismo.html">Ciclismo</a></li>
+            <li class="nav-item"><a class="nav-link" href="natacao.html">Natação</a></li>
+            <li class="nav-item"><a class="nav-link" href="fitness.html">Fitness</a></li>
+            <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+            <li class="nav-item"><a class="nav-link" href="galeria.html">Galeria</a></li>
+            <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+          </ul>
+          <a href="carrinho.html" class="btn btn-primary btn-sm" data-bs-toggle="tooltip"
+            data-bs-title="Ver os produtos no carrinho">
+            <i class="bi bi-bag"></i> Sacola <span id="badgeQtd" class="badge bg-light text-dark">0</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-4">
+
+    <!-- ================= BREADCRUMB ================= -->
+    <nav aria-label="Você está aqui">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Sacola</li>
+      </ol>
+    </nav>
+
+    <h1 class="h3 fw-bold mb-3"><i class="bi bi-bag"></i> Sua sacola</h1>
+
+    <!-- Alerta frete grátis -->
+    <div id="alertFrete" class="alert alert-success d-none">
+      <strong>Frete grátis!</strong> Sua compra já passou de R$ 199,00.
+    </div>
+
+    <div class="row g-4">
+
+      <!-- ================= ITENS ================= -->
+      <section class="col-lg-8" aria-label="Itens da sacola">
+        <div id="listaItens" class="vstack gap-3"></div>
+
+        <!-- Cupom -->
+        <div class="card mt-3">
+          <div class="card-body">
+            <h2 class="h6 fw-bold"><i class="bi bi-ticket-perforated"></i> Cupom de desconto</h2>
+            <div class="input-group">
+              <input type="text" id="cupomInput" class="form-control" placeholder="Digite seu cupom"
+                aria-label="Cupom de desconto">
+              <button class="btn btn-outline-primary" id="btnCupom" type="button">Aplicar</button>
+            </div>
+            <div id="cupomMsg" class="small mt-2"></div>
+            <div class="form-text">Teste: ESPORTE10 (10% off) ou TREINO20 (20% off)</div>
+          </div>
+        </div>
+
+        <a href="produtos.html" class="btn btn-link ps-0 mt-2"><i class="bi bi-arrow-left"></i> Continuar comprando</a>
+      </section>
+
+      <!-- ================= RESUMO ================= -->
+      <aside class="col-lg-4" aria-label="Resumo do pedido">
+        <div class="card resumo-card shadow-sm">
+          <div class="card-body">
+            <h2 class="h5 fw-bold mb-3">Resumo do pedido</h2>
+
+            <!-- Frete -->
+            <h3 class="h6 fw-bold"><i class="bi bi-truck"></i> Calcular frete</h3>
+            <div class="input-group mb-2">
+              <input type="text" id="cepInput" class="form-control" placeholder="00000-000" maxlength="9"
+                inputmode="numeric" aria-label="CEP">
+              <button class="btn btn-outline-primary" id="btnCep" type="button">Calcular</button>
+            </div>
+            <div id="freteErro" class="small text-danger mb-2"></div>
+
+            <div id="freteOpcoes" class="frete-opcao vstack gap-2 mb-3 d-none">
+              <div>
+                <input class="d-none" type="radio" name="frete" id="fretePadrao" value="19.90">
+                <label for="fretePadrao"><i class="bi bi-box-seam"></i> <strong>Padrão</strong> — até 7 dias úteis <span
+                    class="float-end">R$ 19,90</span></label>
+              </div>
+              <div>
+                <input class="d-none" type="radio" name="frete" id="freteExpresso" value="34.90">
+                <label for="freteExpresso"><i class="bi bi-lightning-charge"></i> <strong>Expresso</strong> — até 3 dias
+                  úteis <span class="float-end">R$ 34,90</span></label>
+              </div>
+              <div>
+                <input class="d-none" type="radio" name="frete" id="freteRetirada" value="0" checked>
+                <label for="freteRetirada"><i class="bi bi-shop"></i> <strong>Retirada na loja</strong> — hoje <span
+                    class="float-end">Grátis</span></label>
+              </div>
+            </div>
+
+            <!-- Barra frete grátis -->
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span id="faltaFrete">Faltam R$ 0,00 para frete grátis</span>
+                <span>R$ 199,00</span>
+              </div>
+              <div class="progress" style="width: 100%;">
+                <div id="barraFrete" class="progress-bar bg-success" style="width:0%"></div>
+              </div>
+            </div>
+
+            <hr>
+            <dl class="row mb-2">
+              <dt class="col-7">Subtotal</dt>
+              <dd class="col-5 text-end" id="resSubtotal">R$ 0,00</dd>
+              <dt class="col-7">Desconto</dt>
+              <dd class="col-5 text-end text-success" id="resDesconto">—</dd>
+              <dt class="col-7">Frete</dt>
+              <dd class="col-5 text-end" id="resFrete">Selecione</dd>
+            </dl>
+            <hr>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="fw-bold">Total</span>
+              <span class="fs-4 fw-bold text-primary" id="resTotal">R$ 0,00</span>
+            </div>
+
+            <button class="btn btn-primary w-100 btn-lg" id="btnFinalizar">
+              <i class="bi bi-lock"></i> Finalizar compra
+            </button>
+            <p class="small text-muted text-center mt-2 mb-0">
+              <i class="bi bi-shield-check"></i> Compra 100% segura &nbsp;·&nbsp; <i class="bi bi-arrow-repeat"></i>
+              Troca grátis em 30 dias
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-white border-top mt-5 py-4">
+    <div class="container text-center text-muted small">
+      <p class="mb-1 marca">LOJA<span>ESPORTES</span></p>
+      <p class="mb-0">© 2026 Loja Esportes — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Toast de confirmação -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toastOk" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg">Pronto!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+          aria-label="Fechar"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ============ DADOS ============
+    const produtos = {
+      1: {
+        nome: "Tênis de Corrida",
+        cat: "Corrida",
+        preco: 349.90,
+        img: "img/prod-tenis.jpg"
+      },
+
+      2: {
+        nome: "Camisa Esportiva",
+        cat: "Futebol",
+        preco: 89.90,
+        img: "img/prod-camisa.jpg"
+      },
+
+      3: {
+        nome: "Mochila 30L",
+        cat: "Trilha",
+        preco: 279.90,
+        img: "img/prod-mochila.jpg"
+      },
+
+      4: {
+        nome: "Bicicleta MTB",
+        cat: "Ciclismo",
+        preco: 1899.90,
+        img: "img/prod-bicicleta.jpg"
+      },
+      5: {
+        nome: "kit de acessórios para ciclismo",
+        cat: "Ciclismo",
+        preco: 499.90,
+        img: "img/cat-ciclismo.jpg"
+      },
+      6: {
+        nome: "kit de acessórios para natação",
+        cat: "Natação",
+        preco: 499.90,
+        img: "img/cat-natacao.jpg"
+      },
+      7: {
+        nome: "kit de acessórios para futebol",
+        cat: "futebol",
+        preco: 499.90,
+        img: "img/cat-futebol.jpg"
+      },
+      8: {
+        nome: "kit de acessórios para trilha",
+        cat: "trilha",
+        preco: 499.90,
+        img: "img/cat-trilha.jpg"
+      },
+      9: {
+        nome: "kit de acessórios para fitness",
+        cat: "fitness",
+        preco: 499.90,
+        img: "img/cat-fitness.jpg"
+      },
+      10: {
+        nome: "kit de acessórios para corrida",
+        cat: "corrida",
+        preco: 499.90,
+        img: "img/cat-corrida.jpg"
+      },
+      11: {
+        nome: "capacete de ciclismo",
+        cat: "ciclismo",
+        preco: 199.90,
+        img: "img/prod-capacete.jpg"
+      },
+      12: {
+        nome: "kit de reparo para ciclismo",
+        cat: "ciclismo",
+        preco: 99.90,
+        img: "img/cat-kit-reparo.jpg"
+      },
+      13: {
+        nome: "garrafa de água",
+        cat: "corrida",
+        preco: 99.90,
+        img: "img/prod-garrafa.jpg"
+      },
+      14: {
+        nome: "roupa de corrida",
+        cat: "corrida",
+        preco: 199.90,
+        img: "img/cat-roupa.jpg"
+      },
+      15: {
+        nome: "cordas de crossfit",
+        cat: "fitness",
+        preco: 99.90,
+        img: "img/prod-cordas.jpg"
+      },
+      16: {
+        nome: "halteres para fitness",
+        cat: "fitness",
+        preco: 499.90,
+        img: "img/cat-halteres.jpg"
+      },
+      17: {
+        nome: "kit de acessórios para fitness",
+        cat: "fitness",
+        preco: 499.90,
+        img: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=80"
+      },
+      18: {
+        nome: "bola de futebol oficial",
+        cat: "futebol",
+        preco: 199.90,
+        img: "img/cat-bola.jpg"
+      },
+      19: {
+        nome: "chuteira de futebol profissional",
+        cat: "futebol",
+        preco: 199.90,
+        img: "img/prod-chuteira.jpg"
+      },
+      20: {
+        nome: "oculos de natação",
+        cat: "natação",
+        preco: 29.90,
+        img: "img/cat-oculos.jpg"
+      },
+      21: {
+        nome: "touca de natação",
+        cat: "natação",
+        preco: 79.90,
+        img: "img/prod-touca.jpg"
+      },
+      22: {
+        nome: "bussola de trilha",
+        cat: "trilha",
+        preco: 49.90,
+        img: "img/cat-bussola.jpg"
+      },
+      23: {
+        nome: "barraca de trilha",
+        cat: "trilha",
+        preco: 299.90,
+        img: "img/prod-barraca.jpg"
+      }
+
+    };
+    const cupons = { "ESPORTE10": 0.10, "TREINO20": 0.20 };
+    const FRETE_GRATIS_MIN = 199;
+
+    // Estado (persiste no navegador)
+    let carrinho = JSON.parse(localStorage.getItem("carrinho") || "{}");
+    let cupom = localStorage.getItem("cupom") || "";
+    let frete = parseFloat(localStorage.getItem("frete") || "0");
+    let freteCalculado = localStorage.getItem("freteCalculado") === "1";
+
+    const fmt = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const salvar = () => {
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      localStorage.setItem("cupom", cupom);
+      localStorage.setItem("frete", frete);
+      localStorage.setItem("freteCalculado", freteCalculado ? "1" : "0");
+    };
+    const toast = msg => {
+      document.getElementById("toastMsg").textContent = msg;
+      bootstrap.Toast.getOrCreateInstance(document.getElementById("toastOk")).show();
+    };
+
+    // ============ ITENS ============
+    function renderItens() {
+      const lista = document.getElementById("listaItens");
+      const ids = Object.keys(carrinho);
+      document.getElementById("badgeQtd").textContent = ids.reduce((s, id) => s + carrinho[id], 0);
+
+      if (!ids.length) {
+        lista.innerHTML = `<div class="card"><div class="card-body text-center py-5">
+          <i class="bi bi-bag-x fs-1 text-muted"></i>
+          <p class="mt-2 mb-3">Sua sacola está vazia.</p>
+          <a href="produtos.html" class="btn btn-primary">Ver produtos</a></div></div>`;
+        return;
+      }
+
+      lista.innerHTML = ids.map(id => {
+        const p = produtos[id], q = carrinho[id];
+        return `<div class="card">
+          <div class="card-body d-flex gap-3 align-items-center flex-wrap">
+            <img src="${p.img}" alt="${p.nome}" class="item-img">
+            <div class="flex-grow-1" style="min-width:150px">
+              <span class="badge bg-secondary-subtle text-secondary">${p.cat}</span>
+              <h3 class="h6 fw-bold mb-1">${p.nome}</h3>
+              <span class="fw-bold text-primary">${fmt(p.preco)}</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <button class="btn btn-outline-secondary btn-sm qtd-btn" onclick="mudarQtd('${id}',-1)" aria-label="Diminuir quantidade">−</button>
+              <span class="fw-bold" style="min-width:22px;text-align:center">${q}</span>
+              <button class="btn btn-outline-secondary btn-sm qtd-btn" onclick="mudarQtd('${id}',1)" aria-label="Aumentar quantidade">+</button>
+            </div>
+            <div class="fw-bold text-nowrap">${fmt(p.preco * q)}</div>
+            <button class="btn btn-outline-danger btn-sm" onclick="remover('${id}')" aria-label="Remover ${p.nome}"><i class="bi bi-trash"></i></button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function mudarQtd(id, delta) {
+      carrinho[id] = (carrinho[id] || 0) + delta;
+      if (carrinho[id] <= 0) delete carrinho[id];
+      salvar(); atualizar();
+    }
+    function remover(id) {
+      delete carrinho[id];
+      salvar(); atualizar();
+      toast("Item removido da sacola.");
+    }
+
+    // ============ RESUMO ============
+    function atualizar() {
+      const subtotal = Object.keys(carrinho).reduce((s, id) => s + produtos[id].preco * carrinho[id], 0);
+      const taxa = cupons[cupom] || 0;
+      const desconto = subtotal * taxa;
+      let freteVal = freteCalculado ? frete : 0;
+
+      // Frete grátis acima de R$199 (exceto retirada, que já é grátis)
+      const barra = Math.min(100, (subtotal / FRETE_GRATIS_MIN) * 100);
+      document.getElementById("barraFrete").style.width = barra + "%";
+      const gratis = subtotal >= FRETE_GRATIS_MIN;
+      document.getElementById("alertFrete").classList.toggle("d-none", !gratis || !Object.keys(carrinho).length);
+      document.getElementById("faltaFrete").textContent = gratis ? "Você ganhou frete grátis!" : `Faltam ${fmt(FRETE_GRATIS_MIN - subtotal)} para frete grátis`;
+
+      if (gratis && freteCalculado && frete > 0) freteVal = 0;
+
+      document.getElementById("resSubtotal").textContent = fmt(subtotal);
+      document.getElementById("resDesconto").textContent = desconto > 0 ? "−" + fmt(desconto) : "—";
+      document.getElementById("resFrete").textContent = freteCalculado ? (freteVal === 0 ? "Grátis" : fmt(freteVal)) : "Selecione";
+      document.getElementById("resTotal").textContent = fmt(Math.max(0, subtotal - desconto) + freteVal);
+
+      renderItens();
+    }
+
+    // ============ CUPOM ============
+    document.getElementById("btnCupom").addEventListener("click", () => {
+      const input = document.getElementById("cupomInput");
+      const msg = document.getElementById("cupomMsg");
+      const codigo = input.value.trim().toUpperCase();
+      if (cupons[codigo]) {
+        cupom = codigo;
+        msg.innerHTML = `<span class="text-success"><i class="bi bi-check-circle"></i> Cupom ${codigo} aplicado: ${cupons[codigo] * 100}% de desconto!</span>`;
+        toast("Cupom aplicado!");
+      } else {
+        cupom = "";
+        msg.innerHTML = `<span class="text-danger"><i class="bi bi-x-circle"></i> Cupom inválido ou expirado.</span>`;
+      }
+      salvar(); atualizar();
+    });
+
+    // ============ FRETE ============
+    document.getElementById("cepInput").addEventListener("input", e => {
+      let v = e.target.value.replace(/\D/g, "").slice(0, 8);
+      e.target.value = v.length > 5 ? v.slice(0, 5) + "-" + v.slice(5) : v;
+    });
+    document.getElementById("btnCep").addEventListener("click", () => {
+      const cep = document.getElementById("cepInput").value.replace(/\D/g, "");
+      const erro = document.getElementById("freteErro");
+      if (cep.length !== 8) {
+        erro.textContent = "Digite um CEP válido com 8 dígitos.";
+        return;
+      }
+      erro.textContent = "";
+      document.getElementById("freteOpcoes").classList.remove("d-none");
+      freteCalculado = true;
+      // marca a opção já salva
+      document.querySelectorAll('input[name="frete"]').forEach(r => { r.checked = parseFloat(r.value) === frete; });
+      if (!document.querySelector('input[name="frete"]:checked')) document.getElementById("freteRetirada").checked = true, frete = 0;
+      salvar(); atualizar();
+      toast("Frete calculado para o CEP " + document.getElementById("cepInput").value + ".");
+    });
+    document.querySelectorAll('input[name="frete"]').forEach(r =>
+      r.addEventListener("change", () => { frete = parseFloat(r.value); salvar(); atualizar(); })
+    );
+
+    // ============ FINALIZAR ============
+    document.getElementById("btnFinalizar").addEventListener("click", () => {
+      if (!Object.keys(carrinho).length) { toast("Sua sacola está vazia!"); return; }
+      if (!freteCalculado) {
+        document.getElementById("freteErro").textContent = "Calcule o frete antes de finalizar.";
+        document.getElementById("cepInput").focus();
+        return;
+      }
+      carrinho = {}; cupom = ""; frete = 0; freteCalculado = false;
+      salvar(); atualizar();
+      document.getElementById("freteOpcoes").classList.add("d-none");
+      toast("Pedido realizado com sucesso! Obrigado por comprar na Loja Esportes.");
+    });
+
+    // ============ INÍCIO ============
+    if (cupom) document.getElementById("cupomInput").value = cupom;
+    if (freteCalculado) {
+      document.getElementById("freteOpcoes").classList.remove("d-none");
+      document.querySelectorAll('input[name="frete"]').forEach(r => { r.checked = parseFloat(r.value) === frete; });
+    }
+    atualizar();
+  </script>
+</body>
+
+</html>

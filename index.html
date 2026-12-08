@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loja Esportes - Página inicial</title>
+  <meta name="description" content="Loja de artigos esportivos: corrida, futebol, trilha, ciclismo, natação e fitness.">
+
+  <!-- Bootstrap 5 -->
+  <link href="CSS/bootstrap.min.css" rel="stylesheet">
+  <link href="icons/bootstrap-icons.css" rel="stylesheet">
+  <!-- Meu CSS -->
+  <link href="CSS/estilo.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header>
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand marca" href="index.html">LOJA<span>ESPORTES</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link active" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="corrida.html">Corrida</a></li>
+            <li class="nav-item"><a class="nav-link" href="futebol.html">Futebol</a></li>
+            <li class="nav-item"><a class="nav-link" href="trilha.html">Trilha</a></li>
+            <li class="nav-item"><a class="nav-link" href="ciclismo.html">Ciclismo</a></li>
+            <li class="nav-item"><a class="nav-link" href="natacao.html">Natação</a></li>
+            <li class="nav-item"><a class="nav-link" href="fitness.html">Fitness</a></li>
+            <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+            <li class="nav-item"><a class="nav-link" href="galeria.html">Galeria</a></li>
+            <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+            <li class="nav-item"><a class="nav-link" href="dados.html">Dados</a></li>
+          </ul>
+          <a href="carrinho.html" class="btn btn-primary btn-sm"  data-bs-toggle="tooltip" data-bs-title="Ver os produtos no carrinho">
+            <i class="bi bi-bag"></i> Sacola <span id="badgeQtd" class="badge bg-light text-dark">0</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= ALERT ================= -->
+    <div class="container mt-3">
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>Frete grátis</strong> em compras acima de R$ 199,00!
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+      </div>
+    </div>
+
+    <!-- ================= CAROUSEL ================= -->
+    <section class="container mb-5">
+      <div id="carrossel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carrossel" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carrossel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#carrossel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner rounded">
+          <div class="carousel-item active">
+            <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80" class="d-block w-100" alt="Pessoa correndo">
+            <div class="carousel-caption d-none d-md-block">
+              <h2 class="fw-bold">Nova coleção de corrida</h2>
+              <p>Tênis leves e confortáveis para o seu treino.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80" class="d-block w-100" alt="Bola de futebol no campo">
+            <div class="carousel-caption d-none d-md-block">
+              <h2 class="fw-bold">Tudo para o futebol</h2>
+              <p>Camisas, chuteiras e bolas oficiais.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=900&q=80" class="d-block w-100" alt="Ciclista pedalando">
+            <div class="carousel-caption d-none d-md-block">
+              <h2 class="fw-bold">Pedale mais longe</h2>
+              <p>Bicicletas e acessórios com até 20% de desconto.</p>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carrossel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carrossel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Próximo</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORIAS (CARDS + BADGE) ================= -->
+    <section class="container mb-5">
+      <h2 class="h3 fw-bold mb-4">Compre por esporte</h2>
+      <div class="row g-4">
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="card h-100 position-relative shadow-sm">
+            <span class="badge bg-primary selo">Novo</span>
+            <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80" class="card-img-top imagem-card" alt="Corrida" loading="lazy">
+            <div class="card-body text-center">
+              <h3 class="h6 card-title">Corrida</h3>
+              <a href="corrida.html" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="card h-100 position-relative shadow-sm">
+            <span class="badge bg-danger selo">Oferta</span>
+            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80" class="card-img-top imagem-card" alt="Futebol" loading="lazy">
+            <div class="card-body text-center">
+              <h3 class="h6 card-title">Futebol</h3>
+              <a href="futebol.html" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="card h-100 position-relative shadow-sm">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80" class="card-img-top imagem-card" alt="Trilha" loading="lazy">
+            <div class="card-body text-center">
+              <h3 class="h6 card-title">Trilha</h3>
+              <a href="trilha.html" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="card h-100 position-relative shadow-sm">
+            <img src="https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=900&q=80" class="card-img-top imagem-card" alt="Ciclismo" loading="lazy">
+            <div class="card-body text-center">
+              <h3 class="h6 card-title">Ciclismo</h3>
+              <a href="ciclismo.html" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="card h-100 position-relative shadow-sm">
+            <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=900&q=80" class="card-img-top imagem-card" alt="Natação" loading="lazy">
+            <div class="card-body text-center">
+              <h3 class="h6 card-title">Natação</h3>
+              <a href="natacao.html" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="card h-100 position-relative shadow-sm">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" class="card-img-top imagem-card" alt="Fitness" loading="lazy">
+            <div class="card-body text-center">
+              <h3 class="h6 card-title">Fitness</h3>
+              <a href="fitness.html" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= BANNER COM CAMADAS ================= -->
+    <section class="container mb-5">
+      <div class="banner" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80');">
+        <div class="camada-escura"></div>
+        <div class="camada-texto">
+          <h2 class="fw-bold">Treine com o que há de melhor</h2>
+          <p class="mb-4">Equipamentos e roupas para todo esporte, com entrega para todo o Brasil.</p>
+          <a href="produtos.html" class="btn btn-primary">Ver produtos</a>
+          <button type="button" class="btn btn-light" onclick="mostrarToast()">Receber ofertas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOAST ================= -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="meuToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <strong class="me-auto">Loja Esportes</strong>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Fechar"></button>
+        </div>
+        <div class="toast-body">Pronto! Você vai receber nossas ofertas por e-mail.</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="rodape py-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h2 class="h5 marca">LOJA<span>ESPORTES</span></h2>
+          <p class="small mb-0">Equipamentos e roupas para todo esporte. Por João Pedro e Miguel Freitas.</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6">Páginas</h3>
+          <ul class="list-unstyled small mb-0">
+            <li><a href="corrida.html">Corrida</a></li>
+            <li><a href="ciclismo.html">Ciclismo</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="sobre.html">Sobre a loja</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6">Redes sociais</h3>
+          <a href="#" class="me-2" data-bs-toggle="tooltip" title="Instagram"><i class="bi bi-instagram fs-4"></i></a>
+          <a href="#" class="me-2" data-bs-toggle="tooltip" title="Facebook"><i class="bi bi-facebook fs-4"></i></a>
+          <a href="#" data-bs-toggle="tooltip" title="YouTube"><i class="bi bi-youtube fs-4"></i></a>
+        </div>
+      </div>
+      <hr class="border-secondary">
+      <p class="small text-center mb-0">© 2026 Loja Esportes - Trabalho escolar.</p>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script>
+  function mostrarToast() {
+    const elementoToast = document.getElementById('meuToast');
+    
+    const toast = new bootstrap.Toast(elementoToast);
+    
+    toast.show();
+  }
+</script>
+</body>
+</html>
