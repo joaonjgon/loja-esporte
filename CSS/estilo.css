@@ -1,0 +1,112 @@
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+  .caixa-genero {
+    border: 1px solid #999;
+    padding: 0 15px 8px;
+  }
+
+  .caixa-genero legend {
+    float: none;
+    width: auto;
+    padding: 0 3px;
+    margin: 0;
+    font-size: 1rem;
+  }
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2) !important;
+}
+:root {
+  --azul: #0d6efd;
+  --escuro: #212529;
+  --cinza: #f6f6f6;
+}
+
+body {
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  color: var(--escuro);
+}
+
+/* Nome da loja na navbar */
+.marca {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.marca span {
+  color: var(--azul);
+}
+
+/* ---------- Camadas (position + z-index) ---------- */
+.banner {
+  position: relative;
+  min-height: 340px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.banner .camada-escura {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+.banner .camada-texto {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  padding: 60px 30px;
+}
+
+/* Selo em cima da imagem do card */
+.card .selo {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+}
+
+.card .imagem-card {
+  height: 220px;
+  object-fit: cover;
+}
+
+/* Rodape escuro */
+footer.rodape {
+  background: var(--escuro);
+  color: #fff;
+}
+
+footer.rodape a {
+  color: #dee2e6;
+  text-decoration: none;
+}
+
+footer.rodape a:hover {
+  color: #fff;
+}
+
+/* Faixa cinza usada em algumas secoes */
+.secao-cinza {
+  background: var(--cinza);
+}
+
+/* Imagem do carrossel */
+.carousel-item img {
+  height: 520px;
+  object-fit: cover;
+}
+
+@media (max-width: 576px) {
+  .carousel-item img {
+    height: 240px;
+  }
+  .banner .camada-texto {
+    padding: 40px 18px;
+  }
+}
